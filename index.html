@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Eidi Collection Portal 🌙</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. CORE VARIABLE SYSTEM & RESET
+           ========================================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --emerald-dark: #022c22;
+            --emerald-medium: #064e3b;
+            --emerald-light: #0f766e;
+            --gold-classic: #d4af37;
+            --gold-bright: #f59e0b;
+            --cream-soft: #fffbeb;
+            --text-dark: #0f172a;
+            --text-light: #f8fafc;
+            --anim-speed: 0.6s;
+        }
+
+        body {
+            background-color: var(--emerald-dark);
+            color: var(--text-dark);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 15px;
+        }
+
+        /* ==========================================
+           2. PRESENTATION DECK CONTAINER
+           ========================================== */
+        .presentation-deck {
+            width: 100%;
+            max-width: 1100px;
+            height: 650px;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Slide State Engine (Managed via JS) */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity var(--anim-speed) cubic-bezier(0.4, 0, 0.2, 1),
+                        transform var(--anim-speed) cubic-bezier(0.4, 0, 0.2, 1);
+            transform: scale(0.95);
+            display: flex;
+            flex-direction: column;
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+            z-index: 2;
+        }
+
+        /* Universal Decorative Background Glows */
+        .ambient-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ==========================================
+           3. BUTTONS & UI CONTROLS
+           ========================================== */
+        .btn-wrapper {
+            margin-top: 30px;
+            z-index: 10;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, var(--gold-classic), var(--gold-bright));
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.6);
+        }
+
+        .action-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .action-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        /* ==========================================
+           4. SLIDE 1: FESTIVE EID GREETING
+           ========================================== */
+        #slide-1 {
+            background: linear-gradient(135deg, #022c22 0%, #064e3b 100%);
+            color: var(--text-light);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .eid-title {
+            font-family: 'Cinzel', serif;
+            font-size: 64px;
+            color: var(--gold-classic);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            animation: floatAnim 4s ease-in-out infinite;
+        }
+
+        .eid-subtitle {
+            font-size: 22px;
+            max-width: 800px;
+            line-height: 1.6;
+            color: var(--cream-soft);
+            font-weight: 300;
+        }
+
+        .emoji-bar {
+            font-size: 40px;
+            margin-top: 25px;
+            letter-spacing: 12px;
+        }
+
+        /* ==========================================
+           5. SLIDE 2: THE FUNNY NOTICE (SPLIT VIEW)
+           ========================================== */
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            height: 100%;
+            width: 100%;
+        }
+
+        .text-panel {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .slide-heading {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            color: var(--emerald-dark);
+            margin-bottom: 20px;
+            border-left: 5px solid var(--gold-classic);
+            padding-left: 15px;
+        }
+
+        .urdu-notice-box {
+            font-size: 24px;
+            line-height: 1.6;
+            color: var(--emerald-medium);
+            font-weight: 600;
+            background-color: var(--cream-soft);
+            padding: 25px;
+            border-radius: 16px;
+            border-right: 6px solid var(--gold-classic);
+            margin: 20px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+
+        .funny-subtext {
+            font-size: 15px;
+            color: #64748b;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .graphic-panel {
+            background: linear-gradient(45deg, var(--emerald-medium), var(--emerald-dark));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .art-icon {
+            font-size: 140px;
+            color: var(--gold-classic);
+            opacity: 0.9;
+            animation: pulseAnim 3s infinite ease-in-out;
+        }
+
+        /* ==========================================
+           6. SLIDE 3: THE PAYMENT GATEWAY
+           ========================================== */
+        #slide-3 {
+            background: #ffffff;
+            padding: 50px 60px;
+        }
+
+        .gateway-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .account-display-card {
+            background: linear-gradient(135deg, #ffffff 0%, var(--cream-soft) 100%);
+            border: 2px dashed var(--gold-classic);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        }
+
+        .meta-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #64748b;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .brand-title {
+            font-size: 38px;
+            font-weight: 700;
+            color: #ff5500; /* JazzCash Accent Colour */
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .numeric-string {
+            font-size: 46px;
+            font-weight: 700;
+            color: var(--emerald-dark);
+            letter-spacing: 1.5px;
+            font-family: monospace, sans-serif;
+            background: #ffffff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(0,0,0,0.08);
+            display: inline-block;
+        }
+
+        .bullet-perks {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .perk-row {
+            display: flex;
+            align-items: start;
+            gap: 15px;
+        }
+
+        .badge-icon {
+            background-color: var(--cream-soft);
+            color: var(--gold-classic);
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .row-heading {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--emerald-dark);
+            margin-bottom: 2px;
+        }
+
+        .row-details {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .system-footer {
+            text-align: center;
+            font-size: 14px;
+            color: #94a3b8;
+            margin-top: auto;
+            padding-top: 25px;
+            border-top: 1px solid #f1f5f9;
+            font-style: italic;
+        }
+
+        /* ==========================================
+           7. SYSTEM KEYFRAMES (ANIMATIONS)
+           ========================================== */
+        @keyframes floatAnim {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes pulseAnim {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.06); opacity: 1; text-shadow: 0 0 25px rgba(212,175,55,0.4); }
+        }
+
+        /* Responsive scaling down for mobile phones */
+        @media (max-width: 768px) {
+            .presentation-deck { height: auto; min-height: 580px; }
+            .split-grid, .gateway-layout { grid-template-columns: 1fr; }
+            .graphic-panel { display: none; }
+            .eid-title { font-size: 42px; }
+            .numeric-string { font-size: 28px; }
+            .text-panel, #slide-3 { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-deck">
+
+        <div class="slide active" id="slide-1">
+            <div class="ambient-glow" style="top: -200px; right: -200px;"></div>
+            
+            <h1 class="eid-title">Eid Mubarakkkk!</h1>
+            <p class="eid-subtitle">To all my beautiful classmates! May your day be packed with endless laughter, exceptional happiness, and an infinite supply of delicious Biryani! ❤️✨</p>
+            <div class="emoji-bar">🌙 🥳 🕋 🥘 🎉</div>
+            
+            <div class="btn-wrapper">
+                <button class="action-btn" onclick="navigateToSlide(2)">
+                    Next Slide <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="slide" id="slide-2">
+            <div class="split-grid">
+                <div class="text-panel">
+                    <h2 class="slide-heading">Important Notice</h2>
+                    
+                    <p class="urdu-notice-box">
+                        "Agr kisi classmate ko eidi send krni hou tou baraya karm wo deta gaya number par send kar Sakta ha..."
+                    </p>
+                    
+                    <p class="funny-subtext">
+                        <strong>Warning:</strong> Failure to process transaction before the end of Eid holidays may result in an immediate loss of your project partner privileges for next semester! 😉
+                    </p>
+                    
+                    <div class="btn-wrapper">
+                        <button class="action-btn" onclick="navigateToSlide(3)">
+                            View Payment Details <i class="fa-solid fa-wallet"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="graphic-panel">
+                    <div class="ambient-glow" style="bottom: -100px; right: -100px;"></div>
+                    <i class="fa-solid fa-moon art-icon"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide-3">
+            <h2 class="slide-heading">Eidi Collection Terminal</h2>
+            
+            <div class="gateway-layout">
+                <div class="account-display-card">
+                    <div class="meta-label">Selected Account Provider</div>
+                    <div class="brand-title">
+                        <i class="fa-solid fa-building-columns"></i> JazzCash
+                    </div>
+                    
+                    <div class="meta-label">Account Identification Number</div>
+                    <div>
+                        <span class="numeric-string">03168703700</span>
+                    </div>
+                </div>
+                
+                <div class="bullet-perks">
+                    <div class="perk-row">
+                        <div class="badge-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div>
+                            <div class="row-heading">Instant Transfer Processing</div>
+                            <div class="row-details">Funds hit my account directly and will translate directly into immediate happiness.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="perk-row">
+                        <div class="badge-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div>
+                            <div class="row-heading">100% Encrypted Tax</div>
+                            <div class="row-details">Strictly clean compliance layout. No tracking down from outside controllers.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="perk-row">
+                        <div class="badge-icon"><i class="fa-solid fa-ban"></i></div>
+                        <div>
+                            <div class="row-heading">Strict No Refund Rules</div>
+                            <div class="row-details">All incoming transactions are final. Exchange value contains infinite Duas only!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="system-footer">
+                "Paisa phenko, tamasha dekho!" — Generously managed by Your Repository System
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function navigateToSlide(slideNumber) {
+            // Find all active components
+            const slides = document.querySelectorAll('.slide');
+            
+            // Remove active status from all elements
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Target the chosen active slide sequence
+            const targetSlide = document.getElementById(`slide-${slideNumber}`);
+            if(targetSlide) {
+                targetSlide.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
